@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="km">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visal 💞 Roth</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #1a0a2e;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+            user-select: none;
+        }
+        
+        h1 {
+            color: #fff;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            animation: rgbText 3s linear infinite;
+            text-shadow: 0 0 10px currentColor;
+        }
+        
+        @keyframes rgbText {
+            0% {
+                color: #ff6eb4;
+            }
+            25% {
+                color: #ffdd57;
+            }
+            50% {
+                color: #57f0ff;
+            }
+            75% {
+                color: #b57fff;
+            }
+            100% {
+                color: #ff6eb4;
+            }
+        }
+        
+        #game-container {
+            position: relative;
+            width: 700px;
+            max-width: 98vw;
+            height: 320px;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 40px rgba(180, 80, 255, 0.3);
+        }
+        
+        #sky {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, #0d0025 0%, #1a0a4e 60%, #2d1060 100%);
+        }
+        
+        .star-bg {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--d, 2s) ease-in-out infinite var(--dl, 0s);
+        }
+        
+        @keyframes twinkle {
+            0%,
+            100% {
+                opacity: 0.2;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+        
+        #ground {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: linear-gradient(180deg, #2d5a1b 0%, #1a3a0a 100%);
+            border-top: 3px solid #4a8a2a;
+        }
+        
+        #road {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: #333;
+            border-top: 2px solid #555;
+        }
+        
+        .road-dash {
+            position: absolute;
+            bottom: 12px;
+            height: 4px;
+            width: 30px;
+            background: #ffe800;
+            border-radius: 2px;
+            animation: roadMove 1s linear infinite;
+        }
+        
+        @keyframes roadMove {
+            from {
+                transform: translateX(0);
+            }
+            to {
+                transform: translateX(-60px);
+            }
+        }
+        
+        .tree {
+            position: absolute;
+            bottom: 68px;
+        }
+        
+        .tree-trunk {
+            width: 10px;
+            height: 22px;
+            background: #6b3a1f;
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+        
+        .tree-top {
+            width: 0;
+            height: 0;
+            border-left: 18px solid transparent;
+            border-right: 18px solid transparent;
+            border-bottom: 30px solid #2d7a1a;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .tree-top::after {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: -13px;
+            width: 0;
+            height: 0;
+            border-left: 13px solid transparent;
+            border-right: 13px solid transparent;
+            border-bottom: 22px solid #3a9a22;
+        }
+        
+        #roth-house {
+            position: absolute;
+            bottom: 68px;
+            right: 30px;
+            animation: houseGlow 2s ease-in-out infinite;
+        }
+        
+        @keyframes houseGlow {
+            0%,
+            100% {
+                filter: drop-shadow(0 0 8px #ff6eb4);
+            }
+            50% {
+                filter: drop-shadow(0 0 20px #ff6eb4) drop-shadow(0 0 40px #ff6eb4);
+            }
+        }
+        
+        .house-svg {
+            width: 90px;
+            height: 100px;
+        }
+        
+        #visal {
+            position: absolute;
+            bottom: 68px;
+            left: 30px;
+            width: 40px;
+        }
+        
+        #visal-label {
+            text-align: center;
+            color: #57f0ff;
+            font-size: 0.65rem;
+            font-weight: 700;
+            margin-bottom: 2px;
+            text-shadow: 0 0 6px #57f0ff;
+        }
+        
+        #roth {
+            position: absolute;
+            bottom: 68px;
+            right: 128px;
+            width: 40px;
+        }
+        
+        #roth-label {
+            text-align: center;
+            color: #ff6eb4;
+            font-size: 0.65rem;
+            font-weight: 700;
+            margin-bottom: 2px;
+            text-shadow: 0 0 6px #ff6eb4;
+        }
+        
+        .person-svg {
+            width: 40px;
+            height: 60px;
+        }
+        
+        @keyframes walkLegs {
+            0% {
+                transform: rotate(-20deg);
+            }
+            50% {
+                transform: rotate(20deg);
+            }
+            100% {
+                transform: rotate(-20deg);
+            }
+        }
+        
+        @keyframes walkArms {
+            0% {
+                transform: rotate(20deg);
+            }
+            50% {
+                transform: rotate(-20deg);
+            }
+            100% {
+                transform: rotate(20deg);
+            }
+        }
+        
+        @keyframes bobBody {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-2px);
+            }
+        }
+        
+        .walking .body-group {
+            animation: bobBody 0.35s ease-in-out infinite;
+        }
+        
+        .walking #visal-leg-l {
+            animation: walkLegs 0.35s ease-in-out infinite;
+        }
+        
+        .walking #visal-leg-r {
+            animation: walkLegs 0.35s ease-in-out infinite 0.175s;
+        }
+        
+        .walking #visal-arm-l {
+            animation: walkArms 0.35s ease-in-out infinite;
+        }
+        
+        .walking #visal-arm-r {
+            animation: walkArms 0.35s ease-in-out infinite 0.175s;
+        }
+        
+        #hug-scene {
+            position: absolute;
+            inset: 0;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(10, 0, 30, 0.85);
+            z-index: 10;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        #hug-scene.show {
+            display: flex;
+        }
+        
+        .hug-svg {
+            width: 160px;
+            height: 160px;
+        }
+        
+        .hug-text {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-top: 12px;
+            animation: rgbText 2s linear infinite, popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-shadow: 0 0 20px currentColor;
+        }
+        
+        @keyframes popIn {
+            from {
+                transform: scale(0);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+        
+        .sub-text {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            margin-top: 6px;
+            animation: popIn 0.6s 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+        
+        .float-heart {
+            position: absolute;
+            font-size: 1.4rem;
+            animation: floatUp var(--dur, 2s) ease-out forwards var(--dl2, 0s);
+            opacity: 1;
+            pointer-events: none;
+        }
+        
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-120px) scale(1.6);
+                opacity: 0;
+            }
+        }
+        
+        .btn-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 14px;
+        }
+        
+        .btn {
+            padding: 10px 28px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        
+        .btn:active {
+            transform: scale(0.95);
+        }
+        
+        .btn-start {
+            background: linear-gradient(135deg, #ff6eb4, #c800ff);
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(200, 0, 255, 0.5);
+        }
+        
+        .btn-start:hover {
+            box-shadow: 0 4px 30px rgba(200, 0, 255, 0.8);
+        }
+        
+        .btn-replay {
+            background: linear-gradient(135deg, #57f0ff, #0080ff);
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(0, 128, 255, 0.5);
+        }
+        
+        #progress-wrap {
+            width: 700px;
+            max-width: 98vw;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        #progress-bar {
+            height: 100%;
+            width: 0%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #ff6eb4, #c800ff, #57f0ff);
+            transition: width 0.1s linear;
+        }
+        
+        #instruction {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.78rem;
+            margin-top: 8px;
+        }
+        
+        #moon {
+            position: absolute;
+            top: 18px;
+            right: 30px;
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle at 35% 35%, #fffde0, #f0c060);
+            border-radius: 50%;
+            box-shadow: 0 0 20px #f0c06080, 0 0 40px #f0c06040;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>💞 Visal រត់ទៅផ្ទះ Roth 💞</h1>
+
+    <div id="game-container">
+        <div id="sky"></div>
+        <div id="moon"></div>
+        <div id="ground"></div>
+        <div id="road">
+            <div class="road-dash" style="left:0px"></div>
+            <div class="road-dash" style="left:60px"></div>
+            <div class="road-dash" style="left:120px"></div>
+            <div class="road-dash" style="left:180px"></div>
+            <div class="road-dash" style="left:240px"></div>
+            <div class="road-dash" style="left:300px"></div>
+            <div class="road-dash" style="left:360px"></div>
+            <div class="road-dash" style="left:420px"></div>
+            <div class="road-dash" style="left:480px"></div>
+            <div class="road-dash" style="left:540px"></div>
+            <div class="road-dash" style="left:600px"></div>
+            <div class="road-dash" style="left:660px"></div>
+        </div>
+
+        <div class="tree" style="left:140px">
+            <div class="tree-top"></div>
+            <div class="tree-trunk"></div>
+        </div>
+        <div class="tree" style="left:280px">
+            <div class="tree-top"></div>
+            <div class="tree-trunk"></div>
+        </div>
+        <div class="tree" style="left:420px">
+            <div class="tree-top"></div>
+            <div class="tree-trunk"></div>
+        </div>
+
+        <div id="roth-house">
+            <svg class="house-svg" viewBox="0 0 90 100" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="5,45 45,5 85,45" fill="#c0392b"/>
+      <polygon points="10,45 45,10 80,45" fill="#e74c3c"/>
+      <rect x="58" y="12" width="10" height="18" fill="#922b21"/>
+      <rect x="10" y="43" width="70" height="57" fill="#f39c12"/>
+      <rect x="10" y="43" width="70" height="57" fill="#e67e22" opacity="0.3"/>
+      <rect x="34" y="68" width="22" height="32" rx="11" fill="#7d3c00"/>
+      <circle cx="52" cy="84" r="2.5" fill="#f1c40f"/>
+      <rect x="14" y="52" width="18" height="16" rx="3" fill="#aee6ff"/>
+      <line x1="23" y1="52" x2="23" y2="68" stroke="white" stroke-width="1.5"/>
+      <line x1="14" y1="60" x2="32" y2="60" stroke="white" stroke-width="1.5"/>
+      <rect x="58" y="52" width="18" height="16" rx="3" fill="#aee6ff"/>
+      <line x1="67" y1="52" x2="67" y2="68" stroke="white" stroke-width="1.5"/>
+      <line x1="58" y1="60" x2="76" y2="60" stroke="white" stroke-width="1.5"/>
+      <rect x="20" y="35" width="50" height="14" rx="4" fill="#ff6eb4" opacity="0.9"/>
+      <text x="45" y="46" text-anchor="middle" fill="white" font-size="7" font-weight="bold" font-family="Arial">Roth's Home 💕</text>
+    </svg>
+        </div>
+
+        <div id="roth">
+            <div id="roth-label">Roth 💕</div>
+            <svg class="person-svg" viewBox="0 0 40 60" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="20" cy="10" rx="11" ry="4" fill="#3d1a00"/>
+      <circle cx="20" cy="13" r="9" fill="#f9c89b"/>
+      <ellipse cx="16.5" cy="12" rx="1.5" ry="2" fill="#3d1a00"/>
+      <ellipse cx="23.5" cy="12" rx="1.5" ry="2" fill="#3d1a00"/>
+      <circle cx="17" cy="11.5" r="0.5" fill="white"/>
+      <circle cx="24" cy="11.5" r="0.5" fill="white"/>
+      <path d="M16 16 Q20 19 24 16" stroke="#e07070" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="14" cy="15" rx="3" ry="2" fill="#ffb3b3" opacity="0.5"/>
+      <ellipse cx="26" cy="15" rx="3" ry="2" fill="#ffb3b3" opacity="0.5"/>
+      <path d="M12 22 L10 50 L30 50 L28 22 Q20 28 12 22Z" fill="#ff6eb4"/>
+      <line x1="13" y1="24" x2="6" y2="36" stroke="#f9c89b" stroke-width="4" stroke-linecap="round"/>
+      <line x1="27" y1="24" x2="34" y2="36" stroke="#f9c89b" stroke-width="4" stroke-linecap="round"/>
+      <line x1="16" y1="50" x2="14" y2="60" stroke="#c0392b" stroke-width="4" stroke-linecap="round"/>
+      <line x1="24" y1="50" x2="26" y2="60" stroke="#c0392b" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+        </div>
+
+        <div id="visal">
+            <div id="visal-label">Visal 🏃</div>
+            <svg class="person-svg" viewBox="0 0 40 60" xmlns="http://www.w3.org/2000/svg">
+      <g class="body-group">
+        <circle cx="20" cy="11" r="9" fill="#f9c89b"/>
+        <path d="M11 9 Q20 2 29 9" fill="#1a0a00" stroke="#1a0a00" stroke-width="1"/>
+        <ellipse cx="16.5" cy="10" rx="1.5" ry="1.8" fill="#1a0a00"/>
+        <ellipse cx="23.5" cy="10" rx="1.5" ry="1.8" fill="#1a0a00"/>
+        <circle cx="17" cy="9.5" r="0.5" fill="white"/>
+        <circle cx="24" cy="9.5" r="0.5" fill="white"/>
+        <path d="M16 14 Q20 17 24 14" stroke="#c0392b" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+        <rect x="11" y="20" width="18" height="20" rx="3" fill="#3498db"/>
+        <path d="M17 20 L20 25 L23 20" fill="#2980b9"/>
+        <line id="visal-arm-l" x1="12" y1="22" x2="5" y2="34" stroke="#f9c89b" stroke-width="4" stroke-linecap="round" transform-origin="12 22"/>
+        <line id="visal-arm-r" x1="28" y1="22" x2="35" y2="34" stroke="#f9c89b" stroke-width="4" stroke-linecap="round" transform-origin="28 22"/>
+        <rect x="12" y="38" width="16" height="14" rx="2" fill="#2c3e50"/>
+        <line id="visal-leg-l" x1="16" y1="50" x2="13" y2="60" stroke="#1a252f" stroke-width="5" stroke-linecap="round" transform-origin="16 50"/>
+        <line id="visal-leg-r" x1="24" y1="50" x2="27" y2="60" stroke="#1a252f" stroke-width="5" stroke-linecap="round" transform-origin="24 50"/>
+      </g>
+    </svg>
+        </div>
+
+        <div id="hug-scene">
+            <svg class="hug-svg" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="52" cy="38" r="18" fill="#f9c89b"/>
+      <path d="M34 36 Q52 22 70 36" fill="#1a0a00"/>
+      <ellipse cx="46" cy="36" rx="3" ry="3.5" fill="#1a0a00"/>
+      <ellipse cx="58" cy="36" rx="3" ry="3.5" fill="#1a0a00"/>
+      <circle cx="47" cy="35" r="1" fill="white"/>
+      <circle cx="59" cy="35" r="1" fill="white"/>
+      <path d="M46 44 Q52 48 58 44" stroke="#c0392b" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M36 56 Q30 80 34 110 L70 110 Q74 80 68 56 Q60 64 52 64 Q44 64 36 56Z" fill="#3498db"/>
+      <path d="M36 60 Q20 75 28 105" stroke="#f9c89b" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M68 60 Q100 68 92 100" stroke="#f9c89b" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <circle cx="108" cy="38" r="18" fill="#f9c89b"/>
+      <ellipse cx="108" cy="26" rx="17" ry="7" fill="#3d1a00"/>
+      <ellipse cx="102" cy="36" rx="3" ry="3.5" fill="#3d1a00"/>
+      <ellipse cx="114" cy="36" rx="3" ry="3.5" fill="#3d1a00"/>
+      <circle cx="103" cy="35" r="1" fill="white"/>
+      <circle cx="115" cy="35" r="1" fill="white"/>
+      <ellipse cx="99" cy="41" rx="4" ry="3" fill="#ffb3b3" opacity="0.5"/>
+      <ellipse cx="117" cy="41" rx="4" ry="3" fill="#ffb3b3" opacity="0.5"/>
+      <path d="M102 44 Q108 49 114 44" stroke="#e07070" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M92 56 Q88 80 90 110 L126 110 Q128 80 124 56 Q116 66 108 66 Q100 66 92 56Z" fill="#ff6eb4"/>
+      <path d="M93 62 Q60 72 66 100" stroke="#f9c89b" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M123 62 Q140 80 132 106" stroke="#f9c89b" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M80 68 C80 68 65 58 65 48 C65 41 71 36 77 36 C79 36 81 37 80 40 C79 37 81 36 83 36 C89 36 95 41 95 48 C95 58 80 68 80 68Z" fill="#ff2d6e" opacity="0.9"/>
+      <text x="30" y="28" font-size="14">💕</text>
+      <text x="116" y="24" font-size="12">✨</text>
+      <text x="68" y="18" font-size="16">💖</text>
+      <text x="50" y="130" font-size="11">🌸</text>
+      <text x="95" y="135" font-size="11">🌸</text>
+    </svg>
+            <div class="hug-text">Visal 💞 Roth</div>
+            <div class="sub-text">បានជួបគ្នាហើយ! ស្រឡាញ់គ្នាជារៀងរហូត 🌸</div>
+        </div>
+    </div>
+
+    <div id="progress-wrap">
+        <div id="progress-bar"></div>
+    </div>
+
+    <div class="btn-row">
+        <button class="btn btn-start" id="btn-start" onclick="startGame()">▶ ចាប់ផ្ដើមរត់</button>
+        <button class="btn btn-replay" id="btn-replay" onclick="replay()" style="display:none">🔄 លេងម្ដងទៀត</button>
+    </div>
+    <div id="instruction">ចុច ▶ ចាប់ផ្ដើម ដើម្បីឱ្យ Visal រត់ទៅរក Roth!</div>
+
+    <script>
+        const sky = document.getElementById('sky');
+        for (let i = 0; i < 50; i++) {
+            const s = document.createElement('div');
+            s.className = 'star-bg';
+            s.style.left = Math.random() * 100 + '%';
+            s.style.top = Math.random() * 65 + '%';
+            s.style.setProperty('--d', (1.5 + Math.random() * 3) + 's');
+            s.style.setProperty('--dl', (Math.random() * 3) + 's');
+            sky.appendChild(s);
+        }
+
+        const visal = document.getElementById('visal');
+        const visalSvg = visal.querySelector('svg');
+        const hugScene = document.getElementById('hug-scene');
+        const progressBar = document.getElementById('progress-bar');
+        const btnStart = document.getElementById('btn-start');
+        const btnReplay = document.getElementById('btn-replay');
+        const instruction = document.getElementById('instruction');
+        const container = document.getElementById('game-container');
+        const cW = container.offsetWidth || 700;
+
+        let startX = 30;
+        let targetX = cW - 210;
+        let currentX = startX;
+        let running = false;
+        let animId = null;
+
+        function spawnHearts() {
+            const emojis = ['💕', '💖', '💗', '💓', '✨', '🌸', '💞'];
+            for (let i = 0; i < 12; i++) {
+                setTimeout(() => {
+                    const h = document.createElement('div');
+                    h.className = 'float-heart';
+                    h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    h.style.left = (20 + Math.random() * 60) + '%';
+                    h.style.bottom = (10 + Math.random() * 30) + '%';
+                    h.style.setProperty('--dur', (1.5 + Math.random() * 1.5) + 's');
+                    h.style.setProperty('--dl2', '0s');
+                    hugScene.appendChild(h);
+                    setTimeout(() => h.remove(), 3000);
+                }, i * 200);
+            }
+        }
+
+        function startGame() {
+            if (running) return;
+            running = true;
+            currentX = startX;
+            visal.style.left = currentX + 'px';
+            hugScene.classList.remove('show');
+            btnStart.style.display = 'none';
+            btnReplay.style.display = 'none';
+            instruction.textContent = 'Visal កំពុងរត់... 🏃';
+            visalSvg.classList.add('walking');
+            let last = null;
+            const speed = 2.5;
+
+            function step(ts) {
+                if (!last) last = ts;
+                const dt = ts - last;
+                last = ts;
+                currentX += speed * (dt / 16);
+                progressBar.style.width = Math.min(100, ((currentX - startX) / (targetX - startX)) * 100) + '%';
+                visal.style.left = currentX + 'px';
+                if (currentX >= targetX) {
+                    running = false;
+                    visalSvg.classList.remove('walking');
+                    visal.style.left = targetX + 'px';
+                    progressBar.style.width = '100%';
+                    setTimeout(() => {
+                        hugScene.classList.add('show');
+                        spawnHearts();
+                        setInterval(spawnHearts, 3000);
+                        btnReplay.style.display = 'inline-block';
+                        instruction.textContent = '💕 ស្រឡាញ់គ្នាជរៀងរហូត Visal & Roth 💕';
+                    }, 300);
+                    return;
+                }
+                animId = requestAnimationFrame(step);
+            }
+            animId = requestAnimationFrame(step);
+        }
+
+        function replay() {
+            if (animId) cancelAnimationFrame(animId);
+            running = false;
+            currentX = startX;
+            visal.style.left = startX + 'px';
+            progressBar.style.width = '0%';
+            hugScene.classList.remove('show');
+            visalSvg.classList.remove('walking');
+            btnReplay.style.display = 'none';
+            btnStart.style.display = 'inline-block';
+            instruction.textContent = 'ចុច ▶ ចាប់ផ្ដើម ដម្បីឱ្យ Visal រត់ទៅរក Roth!';
+        }
+    </script>
+</body>
+
+</html>
